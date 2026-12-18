@@ -8,8 +8,13 @@ const jwt = require('jsonwebtoken');
 const axios = require('axios');
 const app = express();
 const PORT = process.env.PORT || 3001;
-const JWT_SECRET = process.env.JWT_SECRET || 'respawn_secret';
-const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || 'respawn_refresh_secret';
+const JWT_SECRET = process.env.JWT_SECRET;
+const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET;
+
+if (!JWT_SECRET || !JWT_REFRESH_SECRET) {
+  console.error('Variáveis de ambiente JWT_SECRET e JWT_REFRESH_SECRET são obrigatórias. Defina-as antes de iniciar o servidor.');
+  process.exit(1);
+}
 
 // Middlewares de segurança
 app.use(helmet());
